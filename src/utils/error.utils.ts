@@ -1,3 +1,13 @@
+import type { NextFunction, Request, Response } from "express";
 
-
-export function asyncHandler() { }
+export function asyncHandler<T = Record<string, unknown>>(
+  controller: (req: Request<T>, res: Response, next: NextFunction) => Promise<void>,
+) {
+  return function (req: Request<T>, res: Response, next: NextFunction) {
+    try {
+      controller(req, res, next);
+    } catch (err) {
+      res.status(500).json({ err: "internal server error" });
+    }
+  };
+}

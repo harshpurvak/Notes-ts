@@ -1,15 +1,24 @@
 import { Router } from "express";
-import { createNoteController } from "../controller/notes.controller.js";
+import {
+  createNoteController,
+  getNoteController,
+} from "../controller/notes.controller.js";
+import { asyncHandler } from "../utils/error.utils.js";
 
-
-
-const router = Router()
+const router = Router();
 
 /***
  * POST /api/notes
  * req.body: {title: string, content: string}
  */
 
-router.post('/', createNoteController)
+router.post("/", asyncHandler(createNoteController));
 
-export default router
+/***
+ * GET /api/notes/:id
+ * Retrive all notes
+ */
+
+router.get("/:id", asyncHandler<{ id: string }>(getNoteController));
+
+export default router;
