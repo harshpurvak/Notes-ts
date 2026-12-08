@@ -1,7 +1,8 @@
 import app from "./app/app.js";
+import { connectToDb } from "./config/db.js"
 
-
+await connectToDb()
 
 app.listen(3000,() => {
-    console.log("app is running");
+    console.log("server running on port 3000");
 })
